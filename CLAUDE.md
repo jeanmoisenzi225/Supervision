@@ -2,7 +2,7 @@
 
 Backlog du dépôt : `BACKLOG.md`. Branche de travail unique : **`njmdev/supervision`**, créée à partir de `main` (qui contient déjà tout le travail fusionné). `main` n'est plus alimentée : aucune fusion vers `main` sans décision explicite du propriétaire.
 
-<!-- SOCLE COMMUN NJMDEV v1 : identique dans tous les dépôts NJMDev. Ne le modifier ici qu'en le répercutant dans les autres dépôts. -->
+<!-- SOCLE COMMUN NJMDEV v2 : identique dans tous les dépôts NJMDev. Ne le modifier ici qu'en le répercutant dans les autres dépôts. -->
 ## Socle commun NJMDev
 
 ### Échanges et données
@@ -30,6 +30,12 @@ La Supervision NJMDev relit le backlog du dépôt toutes les 15 minutes et affic
 
 ### Interface
 - **Bandeaux sans fond jaune, crème ou orangé pâle** (décision du propriétaire du 2026-12-07, tous projets) : pas de bandeau, d'encadré d'avertissement ni de note sur fond beige, crème, ambré ou jaune pâle avec texte brun (type `#FFF6E5` / `#7A5410`) : ils font « généré par IA ». Utiliser un fond neutre (gris bleuté clair, ex. `#EEF1F6` avec texte `#1C2B44`) ou le bleu nuit de la marque avec texte clair ; l'état ou l'urgence se signalent par un point de couleur et un texte.
+### Design et affichage (décision du propriétaire du 2026-12-09, tous projets)
+Pour toute création ou retouche d'interface, dans cet ordre :
+1. **Concevoir** (nouvel écran, refonte) : skill `frontend-design:frontend-design`. Les règles de la section « Interface » ci-dessus et l'identité du projet l'emportent sur ses choix esthétiques.
+2. **Mesurer l'affichage** avant toute mise en ligne qui touche l'interface : captures et mesures automatisées (Playwright) sur **sept formats** : téléphone 320 × 640 et 390 × 844, téléphone en paysage 844 × 390, tablette 768 × 1024 et 1024 × 768, portable 1280 × 800, grand écran 1920 × 1080. À contrôler sur chaque page : aucun débordement horizontal, aucun texte coupé, zones tactiles d'au moins 44 px (appareils tactiles), tableaux transformés en cartes sur téléphone.
+3. **Accessibilité** : skill `design:accessibility-review` (contrastes, clavier, zones tactiles).
+4. **Revue finale**, facultative avant une mise en ligne importante : skill `design:design-critique`.
 <!-- FIN DU SOCLE COMMUN -->
 
 ## Propre à Supervision
