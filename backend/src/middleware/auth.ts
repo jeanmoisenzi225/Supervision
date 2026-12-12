@@ -22,6 +22,7 @@ export function signToken(payload: AuthPayload): string {
 }
 
 export const requireAdmin: RequestHandler = (req, res, next) => {
+  if (req.admin?.sub === "lecture-seule") return next(); // jeton de lecture seule déjà vérifié (readTokenAccess)
   const header = req.headers.authorization ?? "";
   const token = header.startsWith("Bearer ") ? header.slice(7) : "";
   try {
@@ -32,13 +33,19 @@ export const requireAdmin: RequestHandler = (req, res, next) => {
   }
 };
 
-const READ_PATH = /^\/[\w-]+\/qualite\/[\w-]+$/;
+const READ_PATH = /^\/api\/apps\/[\w-]+\/qualite\/[\w-]+$/;
 const sameToken = (a: string, b: string) => a.length === b.length && timingSafeEqual(Buffer.from(a), Buffer.from(b));
 
-/** Connexion normale, ou jeton de lecture seule limité aux rapports de suivi (GET /:clé/qualite/:rapport). */
-export const requireAdminOrRead: RequestHandler = (req, res, next) => {
+/**
+ * Jeton de lecture seule (v0.55.0), examiné avant les routeurs qui exigent la connexion : s'il correspond ET que la
+ * requête est un GET /api/apps/:clé/qualite/:rapport, la requête passe comme une connexion normale ; sinon rien ne change.
+ */
+export const readTokenAccess: RequestHandler = (req, _res, next) => {
   const header = req.headers.authorization ?? "";
   const token = header.startsWith("Bearer ") ? header.slice(7) : "";
-  if (env.readToken && token && req.method === "GET" && READ_PATH.test(req.path) && sameToken(token, env.readToken)) return next();
-  return requireAdmin(req, res, next);
+  const path = (req.originalUrl ?? "").split("?")[0];
+  if (env.readToken && token && req.method === "GET" && READ_PATH.test(path) && sameToken(token, env.readToken)) {
+    req.admin = { sub: "lecture-seule", email: "lecture-seule" };
+  }
+  next();
 };

@@ -2,7 +2,7 @@ import { z } from "zod";
 import { findApp, type AppTarget } from "../../config/apps";
 import { env } from "../../config/env";
 import { prisma } from "../../db/prisma";
-import { requireAdminOrRead } from "../../middleware/auth";
+import { requireAdmin } from "../../middleware/auth";
 import { asyncRouter } from "../../utils/asyncRouter";
 import { HttpError } from "../../utils/httpError";
 import { isActivityAlertOn, setActivityAlert, supportsActivity } from "../activity/activity.service";
@@ -11,7 +11,7 @@ import { signAdminRequest } from "../../utils/adminSignature";
 import { deployService, describeService, resolveServiceIds, restartService, resumeService, suspendService } from "./render";
 
 export const actionsRouter = asyncRouter();
-actionsRouter.use(requireAdminOrRead);
+actionsRouter.use(requireAdmin);
 
 function getApp(key: string): AppTarget {
   const app = findApp(key);

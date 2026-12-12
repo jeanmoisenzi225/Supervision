@@ -1,5 +1,9 @@
 # Journal des versions
 
+## v0.55.1 — 2026-12-12
+
+- **Correction du jeton de lecture seule** : il était examiné après des routeurs qui exigent la connexion sur tout `/api` et n'était donc jamais accepté (401). Il est désormais reconnu en amont, uniquement pour `GET /api/apps/:clé/qualite/:rapport`. Test mis à jour.
+
 ## v0.55.0 — 2026-12-12
 
 - **Jeton de lecture seule pour l'analyse.** Variable `SUPERVISION_READ_TOKEN` (vide = désactivé) : un jeton qui n'ouvre que `GET /api/apps/:clé/qualite/:rapport` (rapports de suivi), jamais les actions, la maintenance ni les autres routes. Permet à un assistant d'analyse de lire les rapports sans compte ni mot de passe ; révocable en vidant la variable.
