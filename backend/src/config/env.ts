@@ -18,6 +18,8 @@ export const env = {
   port: Number(process.env.PORT ?? 4100),
   databaseUrl: required("DATABASE_URL"),
   jwtSecret: required("JWT_SECRET"),
+  // Jeton de lecture seule (v0.55.0) pour l'analyse : ne donne accès qu'aux rapports de suivi (GET /api/apps/:clé/qualite/…). Vide = désactivé.
+  readToken: (process.env.SUPERVISION_READ_TOKEN ?? "").trim(),
   jwtExpiresIn: process.env.JWT_EXPIRES_IN ?? "7d",
   // Adresse publique du service, fournie automatiquement par Render.
   publicUrl: optional("RENDER_EXTERNAL_URL"),

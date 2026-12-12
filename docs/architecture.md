@@ -159,3 +159,5 @@ Le geste « glisser vers le bas » (`components/PullToRefresh.tsx`) émet l'év�
 ## Notifications push : icônes (v0.52.0)
 
 `PushMessage.kind` (`critical`, `warning`, `ok`, `signature`) choisit l'icône affichée par `push-worker.js` (`/notif/critique.png`, `avertissement.png`, `ok.png`, `signature.png`) ; sans `kind`, l'icône de l'appli. Les titres n'ont plus d'émoji (`tests/pushTitles.test.ts`). Une notification ne peut pas contenir d'icône dessinée dans son titre ; l'iPhone n'affiche que l'icône de l'appli, d'où le préfixe en mots (« Critique : », « Attention : », « Résolu : »).
+
+- **Jeton de lecture seule (v0.55.0)** : variable `SUPERVISION_READ_TOKEN` ; `Authorization: Bearer <jeton>` n'ouvre que `GET /api/apps/:clé/qualite/:rapport` (documents, cibles, incoherences, acteurs). Comparaison à temps constant ; toute autre route exige la connexion normale.

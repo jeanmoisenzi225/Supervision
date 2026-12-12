@@ -271,3 +271,8 @@ Demande (propriétaire) : être prévenu automatiquement dès qu'il y a une acti
 - [x] Supervision v0.54.0 : alerte par compte actif (notification), refermée après 30 minutes d'inactivité, carte de bascule dans l'onglet Administration.
 - [ ] Mise en ligne de Procedia v0.67.0 selon le rituel (aucun import en cours, client prévenu, feu vert du propriétaire).
 - [ ] À décider si besoin : exclure d'autres comptes (le compte de maintenance NJMDev l'est déjà), regrouper plusieurs personnes en une seule notification.
+
+## 11. Accès en lecture seule pour l'analyse des procédures (2026-12-12) 🚧 (v0.55.0 prête, mise en ligne et variable à créer)
+
+- [x] Jeton de lecture seule `SUPERVISION_READ_TOKEN` limité aux rapports de suivi ; rapport relayé « acteurs » (Procedia v0.70.0).
+- [ ] Mise en ligne de Procedia v0.70.0 puis de la Supervision v0.55.0 ; création de la variable sur Render ; jeton transmis à l'assistant par le formulaire sécurisé.
