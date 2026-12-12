@@ -1,5 +1,11 @@
 # Journal des versions
 
+## v0.55.0 — 2026-12-12
+
+- **Jeton de lecture seule pour l'analyse.** Variable `SUPERVISION_READ_TOKEN` (vide = désactivé) : un jeton qui n'ouvre que `GET /api/apps/:clé/qualite/:rapport` (rapports de suivi), jamais les actions, la maintenance ni les autres routes. Permet à un assistant d'analyse de lire les rapports sans compte ni mot de passe ; révocable en vidant la variable.
+- Nouveau rapport relayé « acteurs » (Procedia v0.70.0) : appellations d'acteurs, métiers reconnus et outils cités ; paramètres `client` et `steps`.
+- Test `tests/readToken.test.ts`.
+
 ## v0.54.0 — 2026-11-25
 
 - **Alerte d'activité sur Procedia.** Dès qu'un compte se sert de Procedia, une alerte « Procedia — activité : <nom> » s'ouvre avec une notification (nom, rôle, heure de la dernière action). Une alerte par personne ; elle se referme sans bruit après 30 minutes sans action, et une nouvelle s'ouvre à la reprise. Le compte de maintenance NJMDev n'est jamais compté.
