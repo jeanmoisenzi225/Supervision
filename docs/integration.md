@@ -116,7 +116,7 @@ Pour EDEN Supervision : définir `SUPERVISION_URL=https://supervision-20zi.onren
 
 ## 5. DMS (Dermopharm Management System)
 
-DMS est branché depuis la v0.56.0 de la Supervision (v0.131.0 de DMS).
+DMS est branché depuis la v0.57.0 de la Supervision (v0.131.0 de DMS).
 
 - **Disponibilité** : API `https://dms-recette-api.onrender.com/api/v1/health` et appli web, toutes les 5 minutes.
 - **Administration** : routes signées `/api/v1/supervision/actions`, `/summary` et `/actions/:id`, protocole décrit en 3 (adresse `DMS_ADMIN_URL` pour la remplacer). Elles sont ouvertes la nuit, pour pouvoir rallumer DMS.

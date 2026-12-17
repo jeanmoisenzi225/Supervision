@@ -272,7 +272,7 @@ Demande (propriétaire) : être prévenu automatiquement dès qu'il y a une acti
 - [ ] Mise en ligne de Procedia v0.67.0 selon le rituel (aucun import en cours, client prévenu, feu vert du propriétaire).
 - [ ] À décider si besoin : exclure d'autres comptes (le compte de maintenance NJMDev l'est déjà), regrouper plusieurs personnes en une seule notification.
 
-## 26. Brancher DMS à la Supervision (2026-12-18) ✅ (v0.56.0)
+## 26. Brancher DMS à la Supervision (2026-12-18) ✅ (v0.57.0)
 
 Demande du propriétaire : DMS (Dermopharm Management System) est supervisé comme les autres applications.
 
@@ -282,7 +282,7 @@ Demande du propriétaire : DMS (Dermopharm Management System) est supervisé com
 - [x] Documentation (`docs/integration.md`, section 5).
 - [ ] Saisir `SUPERVISION_URL` et `SUPERVISION_INGEST_TOKEN` sur `dms-recette-api` (même valeur que `DMS_INGEST_TOKEN`) : envoi des journaux, alertes et commandes signées, à faire par le propriétaire dans Render.
 
-## 25. Fermeture nocturne de 23 h à 5 h, heure d'Abidjan (2026-12-18) ✅ (v0.55.0)
+## 25. Fermeture nocturne de 23 h à 5 h, heure d'Abidjan (2026-12-18) ✅ (v0.56.0)
 
 Demande du propriétaire : les applications se ferment chaque nuit de 23 h à 5 h. La Supervision et le site My Autonova restent en ligne ; la Supervision porte les commandes pour rallumer chaque application.
 
@@ -292,3 +292,8 @@ Demande du propriétaire : les applications se ferment chaque nuit de 23 h à 5 
 - [x] La Supervision elle-même n'est jamais fermée.
 - [x] Réglage `NIGHT_CLOSE` : actif par défaut en production seulement.
 - [x] Documentation.
+
+## 11. Accès en lecture seule pour l'analyse des procédures (2026-12-12) 🚧 (v0.55.0 prête, mise en ligne et variable à créer)
+
+- [x] Jeton de lecture seule `SUPERVISION_READ_TOKEN` limité aux rapports de suivi ; rapport relayé « acteurs » (Procedia v0.70.0).
+- [ ] Mise en ligne de Procedia v0.70.0 puis de la Supervision v0.55.0 ; création de la variable sur Render ; jeton transmis à l'assistant par le formulaire sécurisé.

@@ -1,4 +1,4 @@
-// Fermeture nocturne des applications NJMDev (v0.55.0) : de 23 h à 5 h, heure d'Abidjan (UTC+0 toute l'année, donc 23 h à 5 h UTC).
+// Fermeture nocturne des applications NJMDev (v0.56.0) : de 23 h à 5 h, heure d'Abidjan (UTC+0 toute l'année, donc 23 h à 5 h UTC).
 // La Supervision, elle, reste en ligne en permanence : c'est elle qui porte les commandes pour rallumer chaque application.
 // Pendant la fermeture, elle cesse de sonder les applications qui ferment la nuit : aucune fausse panne, aucun réveil.
 export const CLOSES_AT = 23;

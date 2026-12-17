@@ -5,6 +5,7 @@ import express from "express";
 import helmet from "helmet";
 import { env } from "./config/env";
 import { errorHandler } from "./middleware/errorHandler";
+import { readTokenAccess } from "./middleware/auth";
 import { actionsRouter } from "./modules/actions/actions.routes";
 import { runtimeRouter } from "./modules/runtime/runtime.routes";
 import { timelineRouter } from "./modules/timeline/timeline.routes";
@@ -45,6 +46,8 @@ export function createApp() {
   // Page de signature : publique (lien personnel + code), donc montée avant les routeurs qui exigent la connexion sur tout /api.
   app.use("/api/sign", signRouter);
   app.use("/api/auth", authRouter);
+  // Jeton de lecture seule (v0.55.1) : reconnu avant les routeurs qui exigent la connexion, pour les seuls rapports de suivi.
+  app.use("/api", readTokenAccess);
   app.use("/api", monitorRouter);
   app.use("/api/alerts", alertsRouter);
   app.use("/api/logs", logsRouter);

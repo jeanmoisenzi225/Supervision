@@ -1,16 +1,26 @@
 # Journal des versions
 
-## v0.56.0 — 2026-12-18
+## v0.57.0 — 2026-12-18
 
 - **DMS rejoint la Supervision.** Nouvelle application au catalogue : disponibilité de l'API et de l'appli web (toutes les 5 minutes, avec réveil de l'offre gratuite), adresse d'administration, graphiques de ressources et coûts par reconnaissance des services `dms-…` sur Render. Son logo apparaît dans la constellation.
 - **Commandes de réouverture.** DMS ferme chaque nuit de 23 h à 5 h comme MGA, My Family et Procedia : « Rallumer jusqu'à 5 h » et « Refermer maintenant » figurent dans ses actions, et ses sondes sont mises en pause la nuit.
 - **Journaux et alertes** : `DMS_INGEST_TOKEN` (jeton généré par Render) à recopier côté DMS dans `SUPERVISION_INGEST_TOKEN`, avec `SUPERVISION_URL`. Documentation : `docs/integration.md`, section 5.
 
-## v0.55.0 — 2026-12-18
+## v0.56.0 — 2026-12-18
 
 - **Fermeture nocturne des applications, la Supervision reste en ligne.** Demande du propriétaire : MGA, My Family et Procedia se ferment chaque nuit de 23 h à 5 h (UTC, soit l'heure d'Abidjan toute l'année). La Supervision, elle, reste ouverte en permanence, avec le site internet de My Autonova : c'est elle qui porte les commandes pour rallumer chaque application. Chaque application apparaît donc dans « Actions » avec deux commandes : **Rallumer jusqu'à 5 h** et **Refermer maintenant**.
 - **Sondes en pause la nuit, application par application.** Le catalogue indique les applications qui ferment la nuit (`closesAtNight`). Pendant 23 h – 5 h, la Supervision cesse de les sonder (vérifications de santé, rapports `runtime`, taille réelle de la base, alertes « tâche non exécutée ») : aucune fausse panne, aucun réveil nocturne. Une application rallumée à la main est de nouveau sondée jusqu'à 5 h. Le site My Autonova et les autres applications restent sondés toute la nuit. Les journaux Render et les événements d'hébergement continuent d'être lus.
 - **Réglage** : variable `NIGHT_CLOSE` (oui / non). Sans valeur, la pause des sondes est active en production seulement (Render), jamais en développement ni dans les tests.
+
+## v0.55.1 — 2026-12-12
+
+- **Correction du jeton de lecture seule** : il était examiné après des routeurs qui exigent la connexion sur tout `/api` et n'était donc jamais accepté (401). Il est désormais reconnu en amont, uniquement pour `GET /api/apps/:clé/qualite/:rapport`. Test mis à jour.
+
+## v0.55.0 — 2026-12-12
+
+- **Jeton de lecture seule pour l'analyse.** Variable `SUPERVISION_READ_TOKEN` (vide = désactivé) : un jeton qui n'ouvre que `GET /api/apps/:clé/qualite/:rapport` (rapports de suivi), jamais les actions, la maintenance ni les autres routes. Permet à un assistant d'analyse de lire les rapports sans compte ni mot de passe ; révocable en vidant la variable.
+- Nouveau rapport relayé « acteurs » (Procedia v0.70.0) : appellations d'acteurs, métiers reconnus et outils cités ; paramètres `client` et `steps`.
+- Test `tests/readToken.test.ts`.
 
 ## v0.54.0 — 2026-11-25
 

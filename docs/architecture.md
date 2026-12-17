@@ -1,6 +1,6 @@
 # Architecture et API
 
-> **Fermeture nocturne (v0.55.0)** : la Supervision reste en ligne en permanence, avec le site My Autonova, pour pouvoir rallumer les applications. `backend/src/utils/night.ts` porte la fenêtre 23 h – 5 h UTC (heure d'Abidjan), `isNightPaused(app)` et les réouvertures faites à la main. Les applications qui ferment la nuit (`closesAtNight` dans `config/apps.ts` : MGA, My Family, Procedia) ne sont pas sondées pendant la fermeture (`monitor`, `runtime`, `realsize`, `jobs`), sauf rallumées par l'action `night-open` (relevée dans `actions.routes.ts`, valable jusqu'à 5 h). Variable `NIGHT_CLOSE` (oui / non ; sans valeur : actif sur Render seulement).
+> **Fermeture nocturne (v0.56.0)** : la Supervision reste en ligne en permanence, avec le site My Autonova, pour pouvoir rallumer les applications. `backend/src/utils/night.ts` porte la fenêtre 23 h – 5 h UTC (heure d'Abidjan), `isNightPaused(app)` et les réouvertures faites à la main. Les applications qui ferment la nuit (`closesAtNight` dans `config/apps.ts` : MGA, My Family, Procedia) ne sont pas sondées pendant la fermeture (`monitor`, `runtime`, `realsize`, `jobs`), sauf rallumées par l'action `night-open` (relevée dans `actions.routes.ts`, valable jusqu'à 5 h). Variable `NIGHT_CLOSE` (oui / non ; sans valeur : actif sur Render seulement).
 
 ## Composants
 
@@ -161,3 +161,5 @@ Le geste « glisser vers le bas » (`components/PullToRefresh.tsx`) émet l'év�
 ## Notifications push : icônes (v0.52.0)
 
 `PushMessage.kind` (`critical`, `warning`, `ok`, `signature`) choisit l'icône affichée par `push-worker.js` (`/notif/critique.png`, `avertissement.png`, `ok.png`, `signature.png`) ; sans `kind`, l'icône de l'appli. Les titres n'ont plus d'émoji (`tests/pushTitles.test.ts`). Une notification ne peut pas contenir d'icône dessinée dans son titre ; l'iPhone n'affiche que l'icône de l'appli, d'où le préfixe en mots (« Critique : », « Attention : », « Résolu : »).
+
+- **Jeton de lecture seule (v0.55.0)** : variable `SUPERVISION_READ_TOKEN` ; `Authorization: Bearer <jeton>` n'ouvre que `GET /api/apps/:clé/qualite/:rapport` (documents, cibles, incoherences, acteurs). Comparaison à temps constant ; toute autre route exige la connexion normale.
