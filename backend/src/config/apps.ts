@@ -155,6 +155,23 @@ export const APP_DEFINITIONS: AppDefinition[] = [
       { id: "app", label: "Appli web", url: "https://procedia-frontend.onrender.com/", expect: "2xx" },
     ],
   },
+  {
+    key: "dms",
+    closesAtNight: true,
+    envPrefix: "DMS",
+    name: "DMS",
+    description: "Dermopharm Management System : suivi de la production, des stocks et de la qualité du laboratoire Dermopharm (recette)",
+    intervalSec: 300,
+    // Offre gratuite Render pendant la recette : l'API s'endort après 15 minutes sans visite.
+    sleepsWhenIdle: true,
+    defaultAdminUrl: "https://dms-recette-api.onrender.com/api/v1",
+    renderNames: [/^dms-/],
+    claudeNames: [/dms|dermopharm/i],
+    defaultChecks: [
+      { id: "api", label: "API", url: "https://dms-recette-api.onrender.com/api/v1/health", expect: "health" },
+      { id: "app", label: "Appli web", url: "https://dms-recette.onrender.com/", expect: "2xx" },
+    ],
+  },
 ];
 
 export function parseUrlsEnv(raw: string): Omit<CheckTarget, "timeoutMs">[] {

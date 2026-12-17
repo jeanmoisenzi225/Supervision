@@ -45,8 +45,8 @@ describe("configuration des applis", () => {
   it("donne un délai long aux services mis en veille (offre gratuite)", () => {
     const env: Record<string, string> = { YIRI_URLS: "api|API|https://p.onrender.com/api/health", YIRI_INGEST_TOKEN: "t" };
     const apps = buildApps((n) => env[n] ?? "");
-    // Seule My Family est en offre gratuite (phase de test) depuis le passage de Procedia en Starter : le délai long ne vaut que pour sleepsWhenIdle.
-    expect(apps.filter((a) => a.sleepsWhenIdle).map((a) => a.key)).toEqual(["my-family"]);
+    // My Family et la recette de DMS sont en offre gratuite (phase de test) depuis le passage de Procedia en Starter : le délai long ne vaut que pour sleepsWhenIdle.
+    expect(apps.filter((a) => a.sleepsWhenIdle).map((a) => a.key)).toEqual(["my-family", "dms"]);
     expect(apps.find((a) => a.key === "my-family")!.checks.every((c) => c.timeoutMs === 90_000)).toBe(true);
     expect(apps.find((a) => a.key === "yiri")!.checks[0].timeoutMs).toBe(15_000);
     expect(apps.find((a) => a.key === "yiri")!.ingestToken).toBe("t");

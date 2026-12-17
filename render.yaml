@@ -50,3 +50,5 @@ projects:
                 generateValue: true
               - key: EDEN_SUP_INGEST_TOKEN
                 generateValue: true
+              - key: DMS_INGEST_TOKEN
+                generateValue: true

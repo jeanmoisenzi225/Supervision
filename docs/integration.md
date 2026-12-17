@@ -1,6 +1,6 @@
 # Brancher une appli
 
-Préfixes de variables : `MGA`, `SITE_AUTONOVA`, `YIRI`, `MY_FAMILY`, `PROCEDIA`, `EDEN_SUP`.
+Préfixes de variables : `MGA`, `SITE_AUTONOVA`, `YIRI`, `MY_FAMILY`, `PROCEDIA`, `EDEN_SUP`, `DMS`.
 
 ## 1. Disponibilité (rien à toucher dans l'appli)
 
@@ -13,6 +13,7 @@ Adresses surveillées par défaut (`backend/src/config/apps.ts`) :
 | Yiri Invest | `/manifest.json`, `/app` | 1 min |
 | My Family | API `/api/health`, appli web | 5 min (offre gratuite Render : l'API s'endort, la vérification la réveille ; délai de 90 s) |
 | Procedia | API `/api/health`, appli web | 1 min |
+| DMS (recette) | API `/api/v1/health`, appli web | 5 min (offre gratuite Render : l'API s'endort, la vérification la réveille ; délai de 90 s) |
 | EDEN Supervision | API backend, gateway, application web | 1 min |
 
 Remplacer ou compléter avec `<PREFIXE>_URLS` : liste séparée par des virgules au format `id|libellé|adresse` (une adresse contenant `health` est lue comme une route de santé). `<PREFIXE>_INTERVAL_SEC` change l'intervalle.
@@ -112,3 +113,13 @@ Le service `supervision` n'est rattaché à aucune appli. Pour imposer une liste
 « Coupure du service » suspend tous les services reconnus pour l'appli (onglet Administration) : vérifier la liste affichée avant de confirmer. Les services de test de Procedia (`procedia-test-*`) ne sont pas rattachés à Procedia (v0.53.4) ; un service déjà coupé est ignoré, et la carte n'affiche « coupé » que lorsque tous les services le sont.
 
 Pour EDEN Supervision : définir `SUPERVISION_URL=https://supervision-20zi.onrender.com` et `SUPERVISION_INGEST_TOKEN` sur le backend EDEN avec la valeur de `EDEN_SUP_INGEST_TOKEN` du service `supervision`. Les journaux applicatifs sont envoyés à la Supervision NJMDev ; la supervision EDEN reste indépendante et continue de superviser les équipements de ses clients.\n\nLa clé API Render donne accès à tout le compte Render : elle ne se saisit que dans l'onglet Environment du service `supervision`, jamais ailleurs.
+
+## 5. DMS (Dermopharm Management System)
+
+DMS est branché depuis la v0.56.0 de la Supervision (v0.131.0 de DMS).
+
+- **Disponibilité** : API `https://dms-recette-api.onrender.com/api/v1/health` et appli web, toutes les 5 minutes.
+- **Administration** : routes signées `/api/v1/supervision/actions`, `/summary` et `/actions/:id`, protocole décrit en 3 (adresse `DMS_ADMIN_URL` pour la remplacer). Elles sont ouvertes la nuit, pour pouvoir rallumer DMS.
+- **Actions** : « Rallumer jusqu'à 5 h » et « Refermer maintenant » (fermeture nocturne de 23 h à 5 h). Résumé : version, comptes actifs, lots en cours, lots libérés, état de la fermeture ; aucune donnée sensible.
+- **Journaux et alertes** : à brancher en saisissant la même valeur dans `DMS_INGEST_TOKEN` (service `supervision`) et `SUPERVISION_INGEST_TOKEN` (service `dms-recette-api`), avec `SUPERVISION_URL` côté DMS. Sans ces variables, DMS fonctionne comme avant et les routes d'administration refusent tout appel.
+- Les journaux d'erreur et d'avertissement de l'API sont envoyés avec la source « api ».

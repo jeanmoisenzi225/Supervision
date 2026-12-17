@@ -8,8 +8,9 @@ export const LOGOS: Record<string, { src: string; wide?: boolean } | { initials:
   "my-family": { src: "https://nzi-family.onrender.com/icons/icon-192.png" },
   "eden-sup": { src: "/logos/eden.svg" },
   procedia: { src: "/logos/procedia.svg" },
+  dms: { src: "/logos/dms.svg" },
 };
-const ANGLES: Record<string, number> = { mga: -150, "site-autonova": -90, yiri: -30, "my-family": 30, "eden-sup": 90, procedia: 150 };
+const ANGLES: Record<string, number> = { mga: -141, "site-autonova": -90, yiri: -39, "my-family": 13, "eden-sup": 64, procedia: 116, dms: 167 };
 
 export function AppMark({ appKey, size = 28 }: { appKey: string; size?: number }) {
   const l = LOGOS[appKey];
