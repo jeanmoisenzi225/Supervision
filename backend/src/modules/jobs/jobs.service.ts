@@ -5,6 +5,7 @@ import { env } from "../../config/env";
 import { prisma } from "../../db/prisma";
 import { raiseAlert, resolveAlert } from "../alerts/alerts.service";
 import { isPaused } from "../pause/pause.service";
+import { isNightPaused } from "../../utils/night";
 import { minIntervalMinutes, nextFire, parseCron, previousFire } from "./cron";
 
 export const jobRunSchema = z.object({
@@ -113,7 +114,7 @@ export async function watchJobs(now = new Date()): Promise<void> {
   const jobs = await prisma.job.findMany();
   for (const j of jobs) {
     const app = apps.find((a) => a.key === j.appKey);
-    if (!app || (await isPaused(app.key))) continue;
+    if (!app || isNightPaused(app) || (await isPaused(app.key))) continue; // fermeture nocturne : aucune tâche attendue de nuit
     const { state, expectedAt } = jobState(j, now);
     if (state === "late" && expectedAt) {
       await raiseAlert({

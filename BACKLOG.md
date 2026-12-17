@@ -271,3 +271,14 @@ Demande (propriétaire) : être prévenu automatiquement dès qu'il y a une acti
 - [x] Supervision v0.54.0 : alerte par compte actif (notification), refermée après 30 minutes d'inactivité, carte de bascule dans l'onglet Administration.
 - [ ] Mise en ligne de Procedia v0.67.0 selon le rituel (aucun import en cours, client prévenu, feu vert du propriétaire).
 - [ ] À décider si besoin : exclure d'autres comptes (le compte de maintenance NJMDev l'est déjà), regrouper plusieurs personnes en une seule notification.
+
+## 25. Fermeture nocturne de 23 h à 5 h, heure d'Abidjan (2026-12-18) ✅ (v0.55.0)
+
+Demande du propriétaire : les applications se ferment chaque nuit de 23 h à 5 h. La Supervision et le site My Autonova restent en ligne ; la Supervision porte les commandes pour rallumer chaque application.
+
+- [x] Catalogue : `closesAtNight` pour MGA, My Family et Procedia ; pas pour le site My Autonova, Yiri Invest ni EDEN.
+- [x] Sondes (santé, `runtime`, taille réelle, tâches attendues) en pause la nuit pour ces applications : pas de fausse panne, pas de réveil des services.
+- [x] Commandes « Rallumer jusqu'à 5 h » et « Refermer maintenant » dans Actions, pour chaque application concernée ; l'application rallumée est de nouveau sondée jusqu'à 5 h.
+- [x] La Supervision elle-même n'est jamais fermée.
+- [x] Réglage `NIGHT_CLOSE` : actif par défaut en production seulement.
+- [x] Documentation.

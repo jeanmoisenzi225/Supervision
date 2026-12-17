@@ -1,5 +1,7 @@
 # Architecture et API
 
+> **Fermeture nocturne (v0.55.0)** : la Supervision reste en ligne en permanence, avec le site My Autonova, pour pouvoir rallumer les applications. `backend/src/utils/night.ts` porte la fenêtre 23 h – 5 h UTC (heure d'Abidjan), `isNightPaused(app)` et les réouvertures faites à la main. Les applications qui ferment la nuit (`closesAtNight` dans `config/apps.ts` : MGA, My Family, Procedia) ne sont pas sondées pendant la fermeture (`monitor`, `runtime`, `realsize`, `jobs`), sauf rallumées par l'action `night-open` (relevée dans `actions.routes.ts`, valable jusqu'à 5 h). Variable `NIGHT_CLOSE` (oui / non ; sans valeur : actif sur Render seulement).
+
 ## Composants
 
 ```

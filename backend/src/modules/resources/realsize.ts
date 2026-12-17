@@ -2,6 +2,7 @@ import { prisma } from "../../db/prisma";
 import { apps, type AppTarget } from "../../config/apps";
 import { callApp } from "../actions/actions.routes";
 import { isPaused } from "../pause/pause.service";
+import { isNightPaused } from "../../utils/night";
 import { lastBuckets } from "./units";
 
 /**
@@ -95,10 +96,11 @@ let busy = false;
 export function startRealSizeSampler(): void {
   const tick = async () => {
     if (busy) return;
+
     busy = true;
     try {
       for (const app of apps) {
-        if (await isPaused(app.key)) continue;
+        if (isNightPaused(app) || (await isPaused(app.key))) continue; // fermeture nocturne : appli éteinte
         await sampleRealSize(app).catch((e) => console.error(`[taille réelle] ${app.key}`, (e as Error).message));
       }
     } finally {

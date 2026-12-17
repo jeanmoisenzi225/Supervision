@@ -1,5 +1,11 @@
 # Journal des versions
 
+## v0.55.0 — 2026-12-18
+
+- **Fermeture nocturne des applications, la Supervision reste en ligne.** Demande du propriétaire : MGA, My Family et Procedia se ferment chaque nuit de 23 h à 5 h (UTC, soit l'heure d'Abidjan toute l'année). La Supervision, elle, reste ouverte en permanence, avec le site internet de My Autonova : c'est elle qui porte les commandes pour rallumer chaque application. Chaque application apparaît donc dans « Actions » avec deux commandes : **Rallumer jusqu'à 5 h** et **Refermer maintenant**.
+- **Sondes en pause la nuit, application par application.** Le catalogue indique les applications qui ferment la nuit (`closesAtNight`). Pendant 23 h – 5 h, la Supervision cesse de les sonder (vérifications de santé, rapports `runtime`, taille réelle de la base, alertes « tâche non exécutée ») : aucune fausse panne, aucun réveil nocturne. Une application rallumée à la main est de nouveau sondée jusqu'à 5 h. Le site My Autonova et les autres applications restent sondés toute la nuit. Les journaux Render et les événements d'hébergement continuent d'être lus.
+- **Réglage** : variable `NIGHT_CLOSE` (oui / non). Sans valeur, la pause des sondes est active en production seulement (Render), jamais en développement ni dans les tests.
+
 ## v0.54.0 — 2026-11-25
 
 - **Alerte d'activité sur Procedia.** Dès qu'un compte se sert de Procedia, une alerte « Procedia — activité : <nom> » s'ouvre avec une notification (nom, rôle, heure de la dernière action). Une alerte par personne ; elle se referme sans bruit après 30 minutes sans action, et une nouvelle s'ouvre à la reprise. Le compte de maintenance NJMDev n'est jamais compté.

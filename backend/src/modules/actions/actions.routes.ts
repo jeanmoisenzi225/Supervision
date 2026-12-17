@@ -8,6 +8,7 @@ import { HttpError } from "../../utils/httpError";
 import { isActivityAlertOn, setActivityAlert, supportsActivity } from "../activity/activity.service";
 import { pauseApp, resumeApp } from "../pause/pause.service";
 import { signAdminRequest } from "../../utils/adminSignature";
+import { markClosedAgain, markReopened } from "../../utils/night";
 import { deployService, describeService, resolveServiceIds, restartService, resumeService, suspendService } from "./render";
 
 export const actionsRouter = asyncRouter();
@@ -296,5 +297,8 @@ actionsRouter.post("/:key/actions/:actionId", async (req, res) => {
     if (result.ok === false) throw new HttpError(502, result.message ?? "Action refusée par l'appli");
     return result.message ?? "Action effectuée";
   });
+  // Fermeture nocturne : l'appli rallumée à la main est de nouveau sondée jusqu'à 5 h ; refermée, elle ne l'est plus.
+  if (actionId === "night-open") markReopened(app.key);
+  if (actionId === "night-close") markClosedAgain(app.key);
   res.json({ ok: true, message, data: result.data ?? null });
 });

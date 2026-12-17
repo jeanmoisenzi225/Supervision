@@ -4,6 +4,7 @@ import { prisma } from "../../db/prisma";
 import { raiseAlert, resolveAlert } from "../alerts/alerts.service";
 import { isPaused } from "../pause/pause.service";
 import { nextTransition, runCheck } from "./check";
+import { isNightPaused } from "../../utils/night";
 
 const failures = new Map<string, number>();
 const lastRun = new Map<string, number>();
@@ -41,6 +42,8 @@ async function tick(): Promise<void> {
   const now = Date.now();
   for (const app of apps) {
     if (app.checks.length === 0 || running.has(app.key)) continue;
+    // Fermeture nocturne (23 h – 5 h) : pas de sonde sur une appli fermée (aucune fausse panne, aucun réveil).
+    if (isNightPaused(app)) continue;
     if (await isPaused(app.key)) {
       // Au retour, le premier passage repart de zéro (et referme une alerte
       // de panne restée ouverte si l'appli répond).

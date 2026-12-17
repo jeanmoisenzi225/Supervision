@@ -35,6 +35,8 @@ export interface AppTarget {
   renderMatch: { names: RegExp[]; hosts: string[] };
   /** Espaces de travail Anthropic de l'appli (nom reconnu), pour rattacher les dépenses Claude (facturation). */
   claudeWorkspaces: RegExp[];
+  /** Ferme chaque nuit de 23 h à 5 h (heure d'Abidjan) : la Supervision ne la sonde pas pendant ce créneau, sauf si elle est rallumée à la main. */
+  closesAtNight: boolean;
 }
 
 interface AppDefinition {
@@ -52,6 +54,8 @@ interface AppDefinition {
   claudeNames?: RegExp[];
   /** Adresse de base des routes `/supervision` de l'appli (sans `/supervision`). */
   defaultAdminUrl?: string;
+  /** Ferme chaque nuit de 23 h à 5 h (décision du 2026-12-18) : MGA, My Family et Procedia ; pas le site Autonova ni la Supervision. */
+  closesAtNight?: boolean;
 }
 
 /**
@@ -63,6 +67,7 @@ interface AppDefinition {
 export const APP_DEFINITIONS: AppDefinition[] = [
   {
     key: "mga",
+    closesAtNight: true,
     envPrefix: "MGA",
     name: "MGA",
     // Plateforme multi-garages : chaque garage client a son appli à son nom
@@ -103,6 +108,7 @@ export const APP_DEFINITIONS: AppDefinition[] = [
   },
   {
     key: "my-family",
+    closesAtNight: true,
     envPrefix: "MY_FAMILY",
     name: "My Family",
     description: "Plateforme d'organisation familiale (pilote NZI FAMILY)",
@@ -132,6 +138,7 @@ export const APP_DEFINITIONS: AppDefinition[] = [
   },
   {
     key: "procedia",
+    closesAtNight: true,
     envPrefix: "PROCEDIA",
     name: "Procedia",
     description: "Modélisation et test des processus métier (Catalys Consulting)",
@@ -186,6 +193,7 @@ export function buildApps(read: (name: string) => string = readOptionalEnv): App
       description: def.description,
       intervalSec: Number(read(`${p}_INTERVAL_SEC`)) || def.intervalSec,
       sleepsWhenIdle: sleeps,
+      closesAtNight: def.closesAtNight ?? false,
       // Service en veille : ~1 min pour se réveiller, d'où un délai long.
       checks: checks.map((c) => ({ ...c, timeoutMs: sleeps ? 90_000 : 15_000 })),
       ingestToken: read(`${p}_INGEST_TOKEN`),

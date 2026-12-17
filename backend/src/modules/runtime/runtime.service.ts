@@ -7,6 +7,7 @@ import type { RenderEvent } from "../renderEvents/renderEvents.service";
 import { watchActivity } from "../activity/activity.service";
 import { callApp } from "../actions/actions.routes";
 import { isPaused } from "../pause/pause.service";
+import { isNightPaused } from "../../utils/night";
 import { stamp } from "../../utils/time";
 
 // État en direct des services (v0.29.0) : la Supervision interroge toutes les 15 secondes le
@@ -234,10 +235,11 @@ let busy = false;
 export function startRuntimeWatcher(): void {
   const tick = async () => {
     if (busy) return;
+
     busy = true;
     try {
       for (const app of apps) {
-        if (await isPaused(app.key)) continue;
+        if (isNightPaused(app) || (await isPaused(app.key))) continue; // fermeture nocturne : appli éteinte
         await pollRuntime(app).catch((e) => console.error(`[direct] ${app.key}`, (e as Error).message));
       }
     } finally {
