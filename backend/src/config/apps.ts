@@ -162,8 +162,7 @@ export const APP_DEFINITIONS: AppDefinition[] = [
     name: "DMS",
     description: "Dermopharm Management System : suivi de la production, des stocks et de la qualité du laboratoire Dermopharm (recette)",
     intervalSec: 300,
-    // Offre gratuite Render pendant la recette : l'API s'endort après 15 minutes sans visite.
-    sleepsWhenIdle: true,
+    // API en offre payante depuis le 2026-12-26 : elle ne s'endort plus, une réponse absente hors fermeture nocturne est une panne.
     defaultAdminUrl: "https://dms-recette-api.onrender.com/api/v1",
     renderNames: [/^dms-/],
     claudeNames: [/dms|dermopharm/i],

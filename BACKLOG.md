@@ -272,7 +272,7 @@ Demande (propriétaire) : être prévenu automatiquement dès qu'il y a une acti
 - [ ] Mise en ligne de Procedia v0.67.0 selon le rituel (aucun import en cours, client prévenu, feu vert du propriétaire).
 - [ ] À décider si besoin : exclure d'autres comptes (le compte de maintenance NJMDev l'est déjà), regrouper plusieurs personnes en une seule notification.
 
-## 26. Brancher DMS à la Supervision (2026-12-18) ✅ (v0.57.0)
+## 26. Brancher DMS à la Supervision (2026-12-18) ✅ (v0.57.1)
 
 Demande du propriétaire : DMS (Dermopharm Management System) est supervisé comme les autres applications.
 

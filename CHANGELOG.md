@@ -1,5 +1,9 @@
 # Journal des versions
 
+## v0.57.1 — 2026-12-26
+
+- **DMS n'est plus traité comme un service en veille.** Son API est passée en offre payante : elle répond en permanence hors fermeture nocturne. Le délai d'attente redevient le délai normal et une absence de réponse est une panne, au lieu d'être mise sur le compte du réveil.
+
 ## v0.57.0 — 2026-12-18
 
 - **DMS rejoint la Supervision.** Nouvelle application au catalogue : disponibilité de l'API et de l'appli web (toutes les 5 minutes, avec réveil de l'offre gratuite), adresse d'administration, graphiques de ressources et coûts par reconnaissance des services `dms-…` sur Render. Son logo apparaît dans la constellation.
